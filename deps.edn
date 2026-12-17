@@ -4,8 +4,8 @@
                                                       :git/tag "v2.5.2"
                                                       :git/sha "1fce9070ee851f49a6c4ce6e1c0bb0db4d7594a0"}
                                jolt-lang/time {:git/url "https://github.com/jolt-lang/time"
-                                               :git/tag "v0.0.22"
-                                               :git/sha "598cf0503385614f7b03f308940346343d6ccd39"}}
+                                               :git/tag "v0.0.23"
+                                               :git/sha "1b74f7794a5c25d678d40da0000f947ba7b61fdb"}}
                   :main-opts ["-m" "dodeca.test-runner"]}
           ;; The specs under test/*_spec.clj, checked with writ:
           ;;   jolt -A:writ -M [dodeca.some-spec ...]
@@ -14,8 +14,8 @@
                                                      :git/tag "v2.5.2"
                                                      :git/sha "1fce9070ee851f49a6c4ce6e1c0bb0db4d7594a0"}
                               jolt-lang/time {:git/url "https://github.com/jolt-lang/time"
-                                              :git/tag "v0.0.22"
-                                              :git/sha "598cf0503385614f7b03f308940346343d6ccd39"}
+                                              :git/tag "v0.0.23"
+                                              :git/sha "1b74f7794a5c25d678d40da0000f947ba7b61fdb"}
                               io.github.jlt-commons/writ {:git/url "https://github.com/jlt-commons/writ"
                                                           :git/tag "v0.1.14"
                                                           :git/sha "11ea31dfd4f261332df3b227c37c962e30eefb4e"}}
