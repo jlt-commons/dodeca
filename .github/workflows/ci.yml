@@ -1,10 +1,18 @@
-name: test
+name: ci
 
 on:
   push:
     branches: ['**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      jolt-version:
+        description: "jolt version to install (blank = v0.8.37; 'nightly' for main)"
+        required: false
+        default: ""
+
+env:
+  JOLT_VERSION: ${{ inputs.jolt-version || 'v0.8.37' }}
 
 jobs:
   test:
@@ -41,13 +49,15 @@ jobs:
           path-type: inherit
           install: curl unzip
 
-      # The nightly jolt by default; the JOLT_PIN repository variable pins a
-      # release such as v0.8.23.
+      # The workflow pin by default; workflow_dispatch's jolt-version input
+      # overrides it for one run.
       - name: Install jolt
-        env:
-          JOLT_PIN: ${{ vars.JOLT_PIN }}
         run: |
-          ver="${JOLT_PIN:-vnightly}"
+          set -euo pipefail
+          case "$JOLT_VERSION" in
+            v*) ver="$JOLT_VERSION" ;;
+            *) ver="v$JOLT_VERSION" ;;
+          esac
           dest="$HOME/.jolt-dist"
           mkdir -p "$dest"
           base="https://github.com/jolt-lang/jolt/releases/download/${ver}/jolt-${ver}-${{ matrix.target }}"
